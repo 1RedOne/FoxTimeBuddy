@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fox Time Buddy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top-row card">
+      <div class="top-row-main">
+        <h1>Fox Time Buddy</h1>
+        <p>Search and add cities/timezones, then sync meeting suggestions across teams.</p>
+      </div>
+      <div class="top-row-controls">
+        <div class="search-wrap my-zone-wrap">
+          <label for="myTimezoneInput">My timezone</label>
+          <input id="myTimezoneInput" list="timezoneList" placeholder="America/New_York" autocomplete="off" />
+        </div>
+        <div class="search-wrap">
+          <label for="timezoneSearch">Add timezone or city</label>
+          <input id="timezoneSearch" list="timezoneList" placeholder="Start typing: Krakow, America/New_York..." autocomplete="off" />
+          <datalist id="timezoneList"></datalist>
+        </div>
+        <button id="addTimezoneBtn" type="button">Add</button>
+        <button id="syncBtn" type="button" class="primary">Sync times</button>
+      </div>
+    </header>
+
+    <section class="columns" aria-label="Timezone columns">
+      <article class="column card" id="earlierColumn">
+        <h2>Earlier Than Me</h2>
+        <label class="converter-label" for="earlierInput">Local to remote time</label>
+        <input id="earlierInput" class="converter-input" type="time" step="60" />
+        <p class="hint">Interpret this as a time in one of the cards in this column.</p>
+        <div class="cards" id="earlierCards"></div>
+      </article>
+
+      <article class="column card center" id="centerColumn">
+        <h2>My Timezone</h2>
+        <label class="converter-label" for="centerInput">Local to remote time</label>
+        <input id="centerInput" class="converter-input" type="time" step="60" />
+        <p class="hint">Interpret this as your local time.</p>
+        <div class="cards" id="centerCards"></div>
+      </article>
+
+      <article class="column card" id="laterColumn">
+        <h2>Later Than Me</h2>
+        <label class="converter-label" for="laterInput">Local to remote time</label>
+        <input id="laterInput" class="converter-input" type="time" step="60" />
+        <p class="hint">Interpret this as a time in one of the cards in this column.</p>
+        <div class="cards" id="laterCards"></div>
+      </article>
+    </section>
+  </main>
+
+  <template id="timezoneCardTemplate">
+  <section class="timezone-card terminal-row">
+    <div class="terminal-segment seg-city">
+      <span class="seg-text zone-name"></span>
+    </div>
+
+    <div class="terminal-segment seg-current">
+      <span class="seg-text current-time"></span>
+    </div>
+
+    <!-- <span class="terminal-divider" aria-hidden="true">/</span> -->
+
+    <div class="terminal-segment seg-target">
+      <span class="seg-text target-time"></span>
+    </div>
+
+    <button class="terminal-segment seg-action remove-btn" type="button" title="Remove timezone" aria-label="Remove timezone">
+      ✕
+    </button>
+  </section>
+</template>
+
+  <script src="app.js"></script>
+</body>
+</html>
